@@ -990,6 +990,36 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
     background: var(--accent);
     animation: pulse 2.4s ease-in-out infinite;
 }
+
+.project-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+}
+
+.project-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid var(--hairline-soft);
+    border-radius: 16px;
+}
+
+.project-stage > .label { color: var(--ink-55); }
+.project-stage.is-current { border-color: var(--accent); }
+.project-stage.is-current > .label { color: var(--accent); }
+
+.project-stage-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.project-stage-desc { font-size: 0.9rem; color: var(--ink-70); }
 .fundraiser-head .link-arrow { align-self: flex-start; }
 
 /* ---------- beneficiary (Ekostraż) ---------- */
@@ -1652,6 +1682,7 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
     .support-grid { grid-template-columns: 1fr; }
     .fundraiser-pay { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
+    .project-stages { grid-template-columns: 1fr; }
     .lp-hero { grid-template-columns: 1fr; }
     .lp-hero-figure .fig-svg { max-width: 320px; margin: 0 auto; }
     .partner { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
