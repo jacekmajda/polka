@@ -991,35 +991,100 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
     animation: pulse 2.4s ease-in-out infinite;
 }
 
-.project-stages {
+/* ---------- roadmap (project stages) ---------- */
+.roadmap {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
     list-style: none;
+    padding-top: 14px;
 }
 
-.project-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px;
-    border: 1px solid var(--hairline-soft);
-    border-radius: 16px;
+.roadmap-step { display: flex; flex-direction: column; gap: 20px; }
+
+.roadmap-axis { display: flex; align-items: center; }
+
+.roadmap-node {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--hairline);
+    color: var(--ink-55);
+    z-index: 1;
 }
 
-.project-stage > .label { color: var(--ink-55); }
-.project-stage.is-current { border-color: var(--accent); }
-.project-stage.is-current > .label { color: var(--accent); }
+.roadmap-node svg { width: 26px; height: 26px; }
 
-.project-stage-title {
+.roadmap-line {
+    flex: 1;
+    height: 3px;
+    margin: 0 14px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(to right, var(--hairline) 0 8px, transparent 8px 14px);
+}
+
+.roadmap-step:last-child .roadmap-line { visibility: hidden; }
+
+.roadmap-step.is-current .roadmap-node {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+    box-shadow: 0 0 0 6px rgba(245, 112, 112, 0.16), 0 8px 24px rgba(245, 112, 112, 0.35);
+}
+
+.roadmap-step.is-current .roadmap-node::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: roadmap-ping 2.4s ease-out infinite;
+}
+
+@keyframes roadmap-ping {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.roadmap-step.is-current .roadmap-line {
+    background: linear-gradient(to right, var(--accent), rgba(245, 112, 112, 0.15));
+}
+
+.roadmap-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.roadmap-body { display: flex; flex-direction: column; gap: 8px; padding-right: clamp(12px, 2vw, 28px); }
+
+.roadmap-num { color: var(--ink-55); }
+.roadmap-step.is-current .roadmap-num { color: var(--accent); }
+
+.roadmap-title {
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.1;
 }
 
-.project-stage-desc { font-size: 0.9rem; color: var(--ink-70); }
+.roadmap-desc { font-size: 0.95rem; color: var(--ink-70); max-width: 40ch; }
 .fundraiser-head .link-arrow { align-self: flex-start; }
 
 /* ---------- beneficiary (Ekostraż) ---------- */
@@ -1682,7 +1747,6 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
     .support-grid { grid-template-columns: 1fr; }
     .fundraiser-pay { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
-    .project-stages { grid-template-columns: 1fr; }
     .lp-hero { grid-template-columns: 1fr; }
     .lp-hero-figure .fig-svg { max-width: 320px; margin: 0 auto; }
     .partner { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
@@ -1698,6 +1762,19 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
 }
 
 @media (max-width: 640px) {
+    .roadmap { grid-template-columns: 1fr; }
+    .roadmap-step { flex-direction: row; gap: 20px; }
+    .roadmap-axis { flex-direction: column; align-self: stretch; }
+    .roadmap-line {
+        width: 3px;
+        height: auto;
+        min-height: 28px;
+        margin: 10px 0;
+        background: repeating-linear-gradient(to bottom, var(--hairline) 0 8px, transparent 8px 14px);
+    }
+    .roadmap-step.is-current .roadmap-line { background: linear-gradient(to bottom, var(--accent), rgba(245, 112, 112, 0.15)); }
+    .roadmap-step:last-child .roadmap-line { display: none; }
+    .roadmap-body { padding: 8px 0 28px; }
     .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
     .footer-col-social { display: none; }
     .footer-link-mobile { display: block; }
