@@ -773,6 +773,8 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
 
 .row-body p { font-size: 0.98rem; }
 .row-body .link-arrow { align-self: flex-start; margin-top: 4px; }
+.row-body p a { text-decoration: underline; text-underline-offset: 3px; }
+.row-body p a:hover { color: var(--accent); }
 
 .fig-svg { width: 100%; height: auto; }
 .fig-bulb { max-width: 240px; }
@@ -888,6 +890,13 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
 }
 
 .index-row:last-child { border-bottom: 1px solid var(--hairline); }
+
+/* whole row clickable when the project has its own page */
+.index-row:has(.index-link) { position: relative; }
+.index-link { color: inherit; text-decoration: none; }
+.index-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.index-link:focus-visible { outline: none; }
+.index-row:has(.index-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .index-name {
     font-family: var(--font-display);
