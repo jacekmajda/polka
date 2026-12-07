@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261202" />
+    <link rel="stylesheet" href="styles.css?v=20261207" />
 </head>
 <body>
     <div class="grain" aria-hidden="true"></div>
@@ -197,7 +197,7 @@
                     <div class="row-body">
                         <p>
                             Chcemy, żeby pomoc była blisko — tam, gdzie żyjemy. Wspieramy ludzi w trudnej
-                            sytuacji i zwierzęta w potrzebie, a nasz pierwszy projekt to zbiórka na
+                            sytuacji i zwierzęta w potrzebie, a naszym pierwszym projektem była zbiórka na
                             wrocławskie zwierzaki dla Stowarzyszenia Ochrony Zwierząt Ekostraż. Dbamy też o sport i aktywny wypoczynek — planujemy m.in.
                             <a href="tor-enduro.html">legalny tor do jazdy enduro</a>.
                         </p>
@@ -320,106 +320,100 @@
         <section id="projects" class="projects">
             <div class="section-head">
                 <p class="label">(04) <span class="sep">/</span> Nasze projekty</p>
-                <h2 class="section-title">Akcje <span class="accent">w trakcie</span></h2>
+                <h2 class="section-title">Nasze <span class="accent">akcje</span></h2>
             </div>
 
-            <!-- FUNDRAISER: amounts live in zbiorka.js -->
-            <article class="fundraiser" id="zbiorka" data-reveal data-fundraiser>
-                <div class="fundraiser-head">
-                    <p class="label">Zbiórka <span class="sep">/</span> Do Mikołajek, 6 grudnia</p>
-                    <h3 class="fundraiser-title">Wrocławskie zwierzaki <span class="accent">w&nbsp;potrzebie</span></h3>
-                    <a href="https://ekostraz.pl/" class="partner" target="_blank" rel="noopener">
-                        <img src="ekostraz-logo.svg" class="partner-logo" width="146" height="45" alt="Stowarzyszenie Ochrony Zwierząt Ekostraż, Wrocław" />
-                        <span class="partner-text">
-                            <span class="label">Zbieramy dla</span>
-                            <span class="partner-link">ekostraz.pl ↗</span>
-                        </span>
-                    </a>
-                    <a href="zwierzaki.html" class="link-arrow">Więcej o zbiórce <span aria-hidden="true">↗</span></a>
-                </div>
 
-                <div class="fundraiser-amounts">
-                    <p><span class="fundraiser-raised" data-fr="raised">0 zł</span> <span class="fundraiser-goal">z <span data-fr="goal">5000 zł</span></span></p>
-                    <p class="label" data-fr="percent">0%</p>
-                </div>
+            <div class="tabs" role="tablist" aria-label="Akcje">
+                <button type="button" class="tab" role="tab" id="tab-current" aria-controls="panel-current" aria-selected="true">W trakcie <span class="tab-count">1</span></button>
+                <button type="button" class="tab" role="tab" id="tab-done" aria-controls="panel-done" aria-selected="false" tabindex="-1">Zakończone <span class="tab-count">1</span></button>
+            </div>
 
-                <div class="fundraiser-bar" role="progressbar" aria-label="Postęp zbiórki" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0" aria-valuetext="Zebrano 0 zł z 5000 zł">
-                    <span></span>
-                </div>
+            <div class="tab-panel" role="tabpanel" id="panel-current" aria-labelledby="tab-current">
+                <article class="fundraiser" id="tor-enduro" data-reveal>
+                    <div class="fundraiser-head">
+                        <p class="label">Projekt sportowy <span class="sep">/</span> Dolny Śląsk</p>
+                        <h3 class="fundraiser-title">Legalny tor <span class="accent">enduro</span></h3>
+                        <p class="project-lead">Na terenie dawnej kopalni jest dziś dzikie wysypisko i nielegalny tor. Chcemy zrobić z niego legalne miejsce, w którym za darmo rozwiniesz pasję i umiejętności. W połowie listopada 2026 złożyliśmy do KOWR wniosek o dzierżawę działki i czekamy na odpowiedź.</p>
+                        <a href="tor-enduro.html" class="link-arrow">Więcej o torze <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <ol class="roadmap" aria-label="Etapy projektu">
+                        <li class="roadmap-step is-current">
+                            <div class="roadmap-axis" aria-hidden="true">
+                                <span class="roadmap-node">
+                                <span class="roadmap-tag">W toku</span>
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>
+                                </span>
+                                <span class="roadmap-line"></span>
+                            </div>
+                            <div class="roadmap-body">
+                                <span class="label roadmap-num">Etap 01<span class="visually-hidden">, w toku</span></span>
+                                <h4 class="roadmap-title">Pozyskanie terenu</h4>
+                                <p class="roadmap-desc">Wniosek o dzierżawę złożony w KOWR. Czekamy na odpowiedź.</p>
+                            </div>
+                        </li>
+                        <li class="roadmap-step">
+                            <div class="roadmap-axis" aria-hidden="true">
+                                <span class="roadmap-node">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+                                </span>
+                                <span class="roadmap-line"></span>
+                            </div>
+                            <div class="roadmap-body">
+                                <span class="label roadmap-num">Etap 02</span>
+                                <h4 class="roadmap-title">Urządzenie toru</h4>
+                                <p class="roadmap-desc">Sprzątanie terenu, trasy i zabezpieczenia.</p>
+                            </div>
+                        </li>
+                        <li class="roadmap-step">
+                            <div class="roadmap-axis" aria-hidden="true">
+                                <span class="roadmap-node">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3.3"/><circle cx="19" cy="17" r="3.3"/><path d="M5 17l5-3"/><path d="M19 17l-3-9.5M14.6 7.2h3"/><path d="M2.8 11.6l4.6-1.1h3.3"/><path d="M10.2 10.5l5.2-1.6-1 3.8h-4.2z" fill="currentColor"/><rect x="9.2" y="12.7" width="4.2" height="3.1" rx="0.8" fill="currentColor"/><path d="M16.6 11.2l3.9-1"/></svg>
+                                </span>
+                                <span class="roadmap-line"></span>
+                            </div>
+                            <div class="roadmap-body">
+                                <span class="label roadmap-num">Etap 03</span>
+                                <h4 class="roadmap-title">Czas na jazdę!</h4>
+                                <p class="roadmap-desc">Darmowe treningi, frajda z jazdy i zawody.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </article>
+            </div>
 
-                <p class="label" data-fr="left">Zbiórka trwa do 6 grudnia</p>
-
-                <div class="fundraiser-pay">
-                    <button type="button" class="copy-card copy-card-light copy-card-account" data-copy="58 1870 1045 2078 1093 0171 0001">
-                        <span class="label">Przelew na konto</span>
-                        <span class="copy-value">58 1870 1045 2078 1093 0171 0001</span>
-                        <span class="copy-hint label">Kliknij, aby skopiować</span>
-                    </button>
-                    <button type="button" class="copy-card copy-card-light" data-copy="+48 888 399 665">
-                        <span class="label">BLIK na telefon</span>
-                        <span class="copy-value">+48 888 399 665</span>
-                        <span class="copy-hint label">Kliknij, aby skopiować</span>
-                    </button>
-                    <button type="button" class="copy-card copy-card-light" data-copy="Wrocławskie zwierzaki">
-                        <span class="label">Tytuł wpłaty</span>
-                        <span class="copy-value">Wrocławskie zwierzaki</span>
-                        <span class="copy-hint label">Kliknij, aby skopiować</span>
-                    </button>
-                </div>
-
-                <p class="fundraiser-note">Wpłacając darowiznę, akceptujesz <a href="regulamin.html">regulamin darowizn</a>. Darowizny są bezzwrotne.</p>
-            </article>
-
-            <article class="fundraiser" id="tor-enduro" data-reveal>
-                <div class="fundraiser-head">
-                    <p class="label">Projekt sportowy <span class="sep">/</span> Dolny Śląsk</p>
-                    <h3 class="fundraiser-title">Legalny tor <span class="accent">enduro</span></h3>
-                    <p class="project-lead">Na terenie dawnej kopalni jest dziś dzikie wysypisko i nielegalny tor. Chcemy zrobić z niego legalne miejsce, w którym za darmo rozwiniesz pasję i umiejętności. W połowie listopada 2026 złożyliśmy do KOWR wniosek o dzierżawę działki i czekamy na odpowiedź.</p>
-                    <a href="tor-enduro.html" class="link-arrow">Więcej o torze <span aria-hidden="true">↗</span></a>
-                </div>
-                <ol class="roadmap" aria-label="Etapy projektu">
-                    <li class="roadmap-step is-current">
-                        <div class="roadmap-axis" aria-hidden="true">
-                            <span class="roadmap-node">
-                            <span class="roadmap-tag">W toku</span>
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>
+            <div class="tab-panel" role="tabpanel" id="panel-done" aria-labelledby="tab-done" hidden>
+                <!-- FUNDRAISER: amounts live in zbiorka.js -->
+                <article class="fundraiser" id="zbiorka" data-reveal data-fundraiser>
+                    <div class="fundraiser-head">
+                        <p class="label">Zbiórka zakończona <span class="sep">/</span> 6 grudnia 2026</p>
+                        <h3 class="fundraiser-title">Wrocławskie zwierzaki <span class="accent">w&nbsp;potrzebie</span></h3>
+                        <a href="https://ekostraz.pl/" class="partner" target="_blank" rel="noopener">
+                            <img src="ekostraz-logo.svg" class="partner-logo" width="146" height="45" alt="Stowarzyszenie Ochrony Zwierząt Ekostraż, Wrocław" />
+                            <span class="partner-text">
+                                <span class="label">Zebraliśmy dla</span>
+                                <span class="partner-link">ekostraz.pl ↗</span>
                             </span>
-                            <span class="roadmap-line"></span>
-                        </div>
-                        <div class="roadmap-body">
-                            <span class="label roadmap-num">Etap 01<span class="visually-hidden">, w toku</span></span>
-                            <h4 class="roadmap-title">Pozyskanie terenu</h4>
-                            <p class="roadmap-desc">Wniosek o dzierżawę złożony w KOWR. Czekamy na odpowiedź.</p>
-                        </div>
-                    </li>
-                    <li class="roadmap-step">
-                        <div class="roadmap-axis" aria-hidden="true">
-                            <span class="roadmap-node">
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
-                            </span>
-                            <span class="roadmap-line"></span>
-                        </div>
-                        <div class="roadmap-body">
-                            <span class="label roadmap-num">Etap 02</span>
-                            <h4 class="roadmap-title">Urządzenie toru</h4>
-                            <p class="roadmap-desc">Sprzątanie terenu, trasy i zabezpieczenia.</p>
-                        </div>
-                    </li>
-                    <li class="roadmap-step">
-                        <div class="roadmap-axis" aria-hidden="true">
-                            <span class="roadmap-node">
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3.3"/><circle cx="19" cy="17" r="3.3"/><path d="M5 17l5-3"/><path d="M19 17l-3-9.5M14.6 7.2h3"/><path d="M2.8 11.6l4.6-1.1h3.3"/><path d="M10.2 10.5l5.2-1.6-1 3.8h-4.2z" fill="currentColor"/><rect x="9.2" y="12.7" width="4.2" height="3.1" rx="0.8" fill="currentColor"/><path d="M16.6 11.2l3.9-1"/></svg>
-                            </span>
-                            <span class="roadmap-line"></span>
-                        </div>
-                        <div class="roadmap-body">
-                            <span class="label roadmap-num">Etap 03</span>
-                            <h4 class="roadmap-title">Czas na jazdę!</h4>
-                            <p class="roadmap-desc">Darmowe treningi, frajda z jazdy i zawody.</p>
-                        </div>
-                    </li>
-                </ol>
-            </article>
+                        </a>
+                        <a href="zwierzaki.html" class="link-arrow">Podsumowanie zbiórki <span aria-hidden="true">↗</span></a>
+                    </div>
+
+                    <div class="fundraiser-amounts">
+                        <p><span class="fundraiser-raised" data-fr="raised">1000 zł</span> <span class="fundraiser-goal">z <span data-fr="goal">5000 zł</span></span></p>
+                        <p class="label" data-fr="percent">20%</p>
+                    </div>
+
+                    <div class="fundraiser-bar" role="progressbar" aria-label="Postęp zbiórki" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="1000" aria-valuetext="Zebrano 1000 zł z 5000 zł">
+                        <span></span>
+                    </div>
+
+                    <p class="label" data-fr="left">Zbiórka zakończona 6 grudnia. Dziękujemy!</p>
+                    <div class="fundraiser-thanks">
+                        <p class="fundraiser-thanks-title">Dziękujemy, że byliście z&nbsp;nami!</p>
+                        <p>Zbiórkę wsparło <strong>7 osób</strong> i razem zebraliśmy <strong>1000 zł</strong> dla Ekostraży. To była nasza pierwsza akcja i jesteśmy wdzięczni każdemu, kto razem z nami chciał pomóc wrocławskim zwierzakom. Widzimy się za rok!</p>
+                    </div>
+                </article>
+            </div>
 
             <div class="section-head">
                 <p class="label">Kolejne projekty</p>
@@ -774,6 +768,40 @@
                 }
             });
         });
+    }());
+    </script>
+    <script>
+    /* ---------- project tabs (W trakcie / Zakończone) ---------- */
+    (function () {
+        "use strict";
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+        if (!tabs.length) { return; }
+        function select(tab, focus) {
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.setAttribute("aria-selected", on ? "true" : "false");
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+            });
+            if (focus) { tab.focus(); }
+        }
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { select(tab); });
+            tab.addEventListener("keydown", function (e) {
+                var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+            });
+        });
+        function fromHash() {
+            var id = window.location.hash.slice(1);
+            var target = id && document.getElementById(id);
+            var panel = target && target.closest('[role="tabpanel"]');
+            if (!panel) { return; }
+            select(document.getElementById(panel.getAttribute("aria-labelledby")));
+            target.scrollIntoView();
+        }
+        fromHash();
+        window.addEventListener("hashchange", fromHash);
     }());
     </script>
     <script src="zbiorka.js"></script>
