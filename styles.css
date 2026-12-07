@@ -1379,6 +1379,14 @@ body.menu-open .menu-btn-bars i:last-child { transform: translateY(-2.75px) rota
 
 .faq-item a:hover { color: var(--accent); }
 
+.fundraiser-thanks a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.fundraiser-thanks a:hover { color: var(--accent); }
+
 /* ---------- collab ---------- */
 .collab {
     display: grid;
